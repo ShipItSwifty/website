@@ -21,11 +21,13 @@ ShipIt is the release-automation layer of three Swift packages in the [ShipItSwi
 - **Building, testing, or driving devices from your own Swift tool:** the `mobile-kits` product you need.
 - **Only typed commands for one tool:** the matching `cli-wrappers` product, for example `XcodeBuildKit` or `AdbKit`.
 
-Nothing is re-exported: import each module you use. Before 1.0, track `main`:
+Import each module you use. The `XcodeBuildKit`, `XcodeGenKit`, `GradleKit`, and `AndroidCLIKit` products shipped with ShipItSwifty through `0.7.x`. When upgrading to `0.8.0`, add `cli-wrappers` as a direct dependency and select those products from that package. The module names stay the same.
+
+For ShipItSwifty `0.8.0`, use the following version requirements:
 
 ```swift
-.package(url: "https://github.com/ShipItSwifty/mobile-kits.git", branch: "main"),
-.package(url: "https://github.com/ShipItSwifty/cli-wrappers.git", branch: "main"),
+.package(url: "https://github.com/ShipItSwifty/mobile-kits.git", .upToNextMinor(from: "0.1.0")),
+.package(url: "https://github.com/ShipItSwifty/cli-wrappers.git", .upToNextMinor(from: "0.1.0")),
 ```
 
 API documentation for `mobile-kits` and `cli-wrappers` is published from each repository. The [ShipItKit API reference](/docs/api) on this site covers `ShipItKit` only.
