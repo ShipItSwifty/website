@@ -265,6 +265,20 @@ GitHub Actions is the only built-in provider. Other providers, such as Xcode Clo
 
 See [Test Results & Workflows](/docs/guides/test-results) for what the uploaded evidence contains.
 
+## Reporting iOS tests in GitHub Actions
+
+Pin `ShipItSwifty/shipitswifty/actions/test@0.8.0` for native iOS tests. The action can build
+and test in one job, or build once and test on multiple simulators in separate jobs. It
+checks the release archive checksum before running ShipIt and writes a job summary with
+failed and flaky tests.
+
+For custom jobs, use `shipit ci report` to summarize one or more test reports and apply
+the failure policy. Use `shipit ci issues` to track recurring failures and flaky tests
+in GitHub Issues. Issue updates require `issues: write` permission.
+
+See the [test action reference](https://github.com/ShipItSwifty/shipitswifty/tree/main/actions/test)
+for inputs and sharded workflow examples.
+
 ## Linux Swift Version
 
 The Linux CI job uses `swift:6.3.1-noble` (Ubuntu 24.04, current stable Swift). To update it, change the `container.image` value in `.github/workflows/ci.yml` and the `SWIFT_IMAGE` variable at the top of the `Makefile`.
