@@ -9,9 +9,9 @@ ShipItSwifty is a Swift CLI that drives Xcode and Gradle to build, sign, and shi
 
 ## Prerequisites
 
-iOS workflows require macOS. Android workflows run on macOS **or Linux** — build, test, lint, archive, and Play Store flows all work anywhere Gradle does.
+ShipItSwifty requires macOS 26 or later on Mac. Android workflows also run on Linux.
 
-- **macOS 15+, Xcode 16+** _(iOS workflows)_ — ShipItSwifty calls `xcodebuild` under the hood for builds, archives, and exports.
+- **macOS 26+, Xcode 26+** _(iOS workflows)_ — ShipItSwifty calls `xcodebuild` under the hood for builds, archives, and exports.
 - **JDK 17+** _(Android workflows)_ — ShipItSwifty drives your project's Gradle wrapper for Android builds, on macOS or Linux.
 - **Swift 6.3 or later** _(source builds)_ — use Xcode 26.4 or later on macOS, or the standalone Swift toolchain on Linux.
 - **Apple Developer account** — required for code signing and provisioning profiles.
