@@ -72,7 +72,7 @@ on:
 
 jobs:
   release:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
 
@@ -294,7 +294,7 @@ KMP iOS pipelines still run on macOS because they eventually invoke `xcodebuild`
 ```yaml
 jobs:
   ios-beta:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

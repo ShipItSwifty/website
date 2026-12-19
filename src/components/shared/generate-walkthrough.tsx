@@ -149,7 +149,7 @@ function WalkthroughBody({
         </p>
         {[
           {
-            item: "macOS 15+, Xcode 16+",
+            item: "macOS 26+, Xcode 26+",
             why: "required for iOS builds, archives, signing, and uploads",
           },
           {
