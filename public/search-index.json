@@ -133,7 +133,7 @@
     "title": "Installation",
     "section": null,
     "group": "Getting Started",
-    "content": "ShipItSwifty is a Swift CLI that drives Xcode and Gradle to build, sign, and ship your apps. It has Swift package dependencies (SwiftyShell, apple-subprocess, and others) that are resolved automatically — you just need a working Swift toolchain."
+    "content": "ShipItSwifty is a Swift CLI that drives Xcode and Gradle to build, sign, and ship your apps. Homebrew installs a prebuilt binary. Swift Package Manager resolves the dependencies when you build from source."
   },
   {
     "id": "/docs/getting-started/installation#prerequisites",
@@ -141,7 +141,7 @@
     "title": "Installation",
     "section": "Prerequisites",
     "group": "Getting Started",
-    "content": "iOS workflows require macOS. Android workflows run on macOS or Linux — build, test, lint, archive, and Play Store flows all work anywhere Gradle does. macOS 15+, Xcode 16+ (iOS workflows) — ShipItSwifty calls xcodebuild under the hood for builds, archives, and exports. JDK 17+ (Android workflows) — ShipItSwifty drives your project's Gradle wrapper for Android builds, on macOS or Linux. Swift 6 toolchain — the CLI is built with Swift 6 structured concurrency. Apple Developer account — required for code signing and provisioning profiles. App Store Connect API key (optional) — only needed for com"
+    "content": "ShipItSwifty requires macOS 26 or later on Mac. Android workflows also run on Linux. macOS 26+, Xcode 26+ (iOS workflows) — ShipItSwifty calls xcodebuild under the hood for builds, archives, and exports. JDK 17+ (Android workflows) — ShipItSwifty drives your project's Gradle wrapper for Android builds, on macOS or Linux. Swift 6.3 or later (source builds) — use Xcode 26.4 or later on macOS, or the standalone Swift toolchain on Linux. Apple Developer account — required for code signing and provisioning profiles. App Store Connect API key (optional) — only needed for commands that talk to Apple'"
   },
   {
     "id": "/docs/getting-started/installation#homebrew",
@@ -157,7 +157,7 @@
     "title": "Installation",
     "section": "Swift Package Manager",
     "group": "Getting Started",
-    "content": "Use this when you want to embed ShipItKit as a library in your own Swift tooling, or when you want to run shipit from source:"
+    "content": "Starting with 0.8.0, you can depend on a tagged ShipItKit version in your own Swift tooling:"
   },
   {
     "id": "/docs/getting-started/installation#build-from-source",
@@ -672,6 +672,14 @@
     "content": "shipit ci export translates a named workflow, and the artifacts its steps declare, into a runnable job. Export only prints YAML: it doesn't run setup, publish a workflow, or upload anything. For a tests workflow whose swift-test step declares a results artifact, the job looks like this: Always-upload artifacts. The publish steps use if: always(), so a failing run still uploads the declared artifacts and the evidence of every attempt, including the failed ones. Runner label. --runner is required and is used verbatim. Choose it yourself; export never guesses. Setup commands. Each --setup-command"
   },
   {
+    "id": "/docs/guides/ci-setup#reporting-ios-tests-in-github-actions",
+    "url": "/docs/guides/ci-setup#reporting-ios-tests-in-github-actions",
+    "title": "CI Setup",
+    "section": "Reporting iOS tests in GitHub Actions",
+    "group": "Guides",
+    "content": "Pin ShipItSwifty/shipitswifty/actions/test@0.8.0 for native iOS tests. The action can build and test in one job, or build once and test on multiple simulators in separate jobs. It checks the release archive checksum before running ShipIt and writes a job summary with failed and flaky tests. For custom jobs, use shipit ci report to summarize one or more test reports and apply the failure policy. Use shipit ci issues to track recurring failures and flaky tests in GitHub Issues. Issue updates require issues: write permission. See the test action reference for inputs and sharded workflow examples."
+  },
+  {
     "id": "/docs/guides/ci-setup#linux-swift-version",
     "url": "/docs/guides/ci-setup#linux-swift-version",
     "title": "CI Setup",
@@ -765,7 +773,7 @@
     "title": "Packages",
     "section": "Which package to depend on",
     "group": "Guides",
-    "content": "Release workflows or ShipIt plugins: ShipItKit. Plugins that read action options also import MobileCore for JSONValue. Building, testing, or driving devices from your own Swift tool: the mobile-kits product you need. Only typed commands for one tool: the matching cli-wrappers product, for example XcodeBuildKit or AdbKit. Nothing is re-exported: import each module you use. Before 1.0, track main: API documentation for mobile-kits and cli-wrappers is published from each repository. The ShipItKit API reference on this site covers ShipItKit only."
+    "content": "Release workflows or ShipIt plugins: ShipItKit. Plugins that read action options also import MobileCore for JSONValue. Building, testing, or driving devices from your own Swift tool: the mobile-kits product you need. Only typed commands for one tool: the matching cli-wrappers product, for example XcodeBuildKit or AdbKit. Import each module you use. The XcodeBuildKit, XcodeGenKit, GradleKit, and AndroidCLIKit products shipped with ShipItSwifty through 0.7.x. When upgrading to 0.8.0, add cli-wrappers as a direct dependency and select those products from that package. The module names stay the sa"
   },
   {
     "id": "/docs/guides/plugin-development#overview",
@@ -1141,7 +1149,7 @@
     "title": "CLI Command Reference",
     "section": "Workflows & automation",
     "group": "Reference",
-    "content": "| Command | What it does | | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | | shipit run | Execute a named workflow from Shipfile.yml — supports --dry-run and --ci | | shipit ci export | Export a named workflow as a runnable CI job that uploads its artifacts and evidence even when it fails | | shipit notify | Send build notifications to Slack, Teams, or webhooks | | shipit ai se"
+    "content": "| Command | What it does | | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | | shipit run | Execute a named workflow from Shipfile.yml — supports --dry-run and --ci | | shipit ci export | Export a named workflow as a runnable CI job that uploads its artifacts and evidence even when it fails | | shipit ci report | Summarize test reports in Markdown, emit GitHub annotations, and ch"
   },
   {
     "id": "/docs/reference/cli-commands#exporting-a-workflow-as-a-ci-job",
