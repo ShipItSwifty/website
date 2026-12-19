@@ -117,10 +117,25 @@ shipit archive --platform android
 shipit lint --platform android
 
 # Validate the AAB before uploading
-shipit validate bundle --bundle ./app/build/outputs/bundle/release/app-release.aab
+shipit validate bundle --aab ./app/build/outputs/bundle/release/app-release.aab
 
 # Upload to Google Play
 shipit play-store --platform android --track internal
+```
+
+To validate an AAB that another CI job built, pass its path to `validate bundle --aab` in the job that receives the artifact.
+
+### Staged rollout
+
+Set `rollout_fraction` on the `play-store` step to release to part of the production track. The value must be greater than 0 and less than 1. Omit it for a full rollout.
+
+```yaml
+workflows:
+  production:
+    - action: play-store
+      options:
+        track: production
+        rollout_fraction: 0.1
 ```
 
 ## Optional AndroidCLI integration

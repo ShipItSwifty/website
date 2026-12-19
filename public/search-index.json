@@ -93,7 +93,15 @@
     "title": "Android Quickstart",
     "section": "Individual commands",
     "group": "Getting Started",
-    "content": ""
+    "content": "To validate an AAB that another CI job built, pass its path to validate bundle --aab in the job that receives the artifact."
+  },
+  {
+    "id": "/docs/getting-started/android-quickstart#staged-rollout",
+    "url": "/docs/getting-started/android-quickstart#staged-rollout",
+    "title": "Android Quickstart",
+    "section": "Staged rollout",
+    "group": "Getting Started",
+    "content": "Set rolloutfraction on the play-store step to release to part of the production track. The value must be greater than 0 and less than 1. Omit it for a full rollout."
   },
   {
     "id": "/docs/getting-started/android-quickstart#optional-androidcli-integration",
@@ -1485,7 +1493,7 @@
     "title": "Configuration Reference",
     "section": "`android`",
     "group": "Reference",
-    "content": "Platform-specific Android configuration. These values are merged on top of shared config when --platform android is active or the platform is auto-detected as Android. | Key | Type | Default | Env Var | Description | | -------------------- | ------ | ------------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------ | | buildsystem | string | native | SHIPITANDROIDBUILDSYSTEM | Build system: native, flutter, reactnative, or kmp. See Build systems. | | module | string | app | — | Gradle module to bui"
+    "content": "Platform-specific Android configuration. These values are merged on top of shared config when --platform android is active or the platform is auto-detected as Android. | Key | Type | Default | Env Var | Description | | -------------------- | ------ | ------------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------------- | | buildsystem | string | native | SHIPITANDROIDBUILDSYSTEM | Build system: native, flutter, reactnative, or kmp. See Build systems. | | module | string | app | — | Gradle module to b"
   },
   {
     "id": "/docs/reference/configuration#androidcli-preview-opt-in",
