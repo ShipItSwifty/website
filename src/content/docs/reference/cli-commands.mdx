@@ -113,6 +113,39 @@ See [Security & Credentials](/docs/guides/security-and-credentials) for how the 
 | `shipit metadata`   | Pull/push App Store metadata from/to App Store Connect                                  |
 | `shipit play-store` | Upload an Android release artifact to Google Play and assign it to a distribution track |
 
+### `shipit metadata`
+
+`shipit metadata` pulls by default. A write needs an explicit `--push`.
+
+- `--pull` together with `--push` is rejected with exit code 2, before any App Store Connect call.
+- `--dry-run` reports the real direction (`operation`), the directory, and the submission and release settings the run would use. It needs no credentials.
+- A push is rejected with exit code 2, before any App Store Connect call, when the directory has no locale directory, a field file is unreadable, or no locale has a non-empty field. The error names the locale and file.
+- The push result reports the synced version id (`appStoreVersionID`) and whether it was submitted for review (`submittedForReview`).
+
+### `shipit validate metadata`
+
+`shipit validate metadata` (alias `shipit precheck`) checks every store text field: name, subtitle, description, keywords, release notes, and promotional text. It also reports unreadable files and missing locale directories.
+
+- A failed precheck exits with code 50.
+- Empty release notes and name wording advisories are warnings. `--fail-on-warnings` makes warnings fail the check too, also with exit code 50.
+- The JSON output lists violations, then warnings. `shipit validate all` includes a `metadata` entry in its JSON.
+
+### `shipit play-store`
+
+`shipit play-store` uploads an AAB or APK to a Google Play track.
+
+- `--dry-run` validates the same plan as a real run, without credentials. `--rollout` (or `rollout_fraction` in a workflow) must be greater than 0 and less than 1; omit it for a full rollout. Repeating a language in `--notes` is a usage error (exit code 2).
+- `--aab` and `--apk` are mutually exclusive. Passing both is rejected.
+- Inside a workflow, `play-store` uploads the file an earlier `archive` or `build` step reported. An explicit `aab_path` or `apk_path` always wins. Otherwise it takes the single AAB, else the single APK. Several candidates is an error that asks for an explicit path. A producer step that failed or was skipped blocks the conventional fallback, so a stale file is never uploaded.
+- The plan and result report the artifact path, its kind, and its source: `explicit`, `workflow_step`, or `conventional`.
+
+To split build and upload across two CI jobs, archive with an explicit output path in the first job and pass that path to `play-store` in the second:
+
+```bash
+shipit archive --platform android --output-path ./artifacts/app-release.aab
+shipit play-store --platform android --aab ./artifacts/app-release.aab --track internal
+```
+
 The `firebase-app-distribution` workflow action uploads signed iOS IPAs and Android APKs or AABs to Firebase App Distribution and releases them to tester groups or individual testers. See [Firebase App Distribution](/docs/guides/firebase-app-distribution).
 
 ## Screenshots
@@ -124,17 +157,17 @@ The `firebase-app-distribution` workflow action uploads signed iOS IPAs and Andr
 
 ## Workflows & automation
 
-| Command                  | What it does                                                                                                                                                                                                                                 |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `shipit run`             | Execute a named workflow from `Shipfile.yml` — supports `--dry-run` and `--ci`                                                                                                                                                               |
-| `shipit ci export`       | Export a named workflow as a runnable CI job that uploads its artifacts and evidence even when it fails                                                                                                                                      |
-| `shipit ci report`       | Summarize test reports in Markdown, emit GitHub annotations, and check the failure policy                                                                                                                                                    |
-| `shipit ci issues`       | Maintain GitHub issues for consistently failing and flaky tests                                                                                                                                                                              |
-| `shipit notify`          | Send build notifications to Slack, Teams, or webhooks                                                                                                                                                                                        |
-| `shipit ai session`      | Structured AI-agent session bootstrap — emits a stable JSON contract for coding agents (default subcommand of `shipit ai`)                                                                                                                   |
-| `shipit ai prompt`       | Print just the recommended agent system prompt for the current project                                                                                                                                                                       |
-| `shipit ai instructions` | Print ShipItSwifty's own operating guidance for agents — no project inspection required                                                                                                                                                      |
-| `shipit ai skills`       | Curated, built-in agent playbooks (`list` / `show <id>`) for common jobs — React Native/Expo setup, Firebase distribution, fastlane migration, KMP, custom actions, test workflows, and test-failure triage. Fixed catalog, no installation. |
+| Command                  | What it does                                                                                                                                                                                                                                                                                                         |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shipit run`             | Execute a named workflow from `Shipfile.yml` — supports `--dry-run` and `--ci`                                                                                                                                                                                                                                       |
+| `shipit ci export`       | Export a named workflow as a runnable CI job that uploads its artifacts and evidence even when it fails                                                                                                                                                                                                              |
+| `shipit ci report`       | Summarize test reports in Markdown, emit GitHub annotations, and check the failure policy                                                                                                                                                                                                                            |
+| `shipit ci issues`       | Maintain GitHub issues for consistently failing and flaky tests                                                                                                                                                                                                                                                      |
+| `shipit notify`          | Send build notifications to Slack, Teams, or webhooks                                                                                                                                                                                                                                                                |
+| `shipit ai session`      | Structured AI-agent session bootstrap — emits a stable JSON contract for coding agents (default subcommand of `shipit ai`)                                                                                                                                                                                           |
+| `shipit ai prompt`       | Print just the recommended agent system prompt for the current project                                                                                                                                                                                                                                               |
+| `shipit ai instructions` | Print ShipItSwifty's own operating guidance for agents — no project inspection required                                                                                                                                                                                                                              |
+| `shipit ai skills`       | Curated, built-in agent playbooks (`list` / `show <id>`) for common jobs — React Native/Expo setup, Firebase distribution, fastlane migration, KMP, custom actions, test workflows, test-failure triage, and store release preflight (`store-release-preflight`). Fixed catalog of eight playbooks, no installation. |
 
 `shipit run <workflow> --dry-run` previews exactly which actions would execute, in what order, with what options. `--ci` disables TTY prompts and enables structured logging — see [CI Setup](/docs/guides/ci-setup).
 
