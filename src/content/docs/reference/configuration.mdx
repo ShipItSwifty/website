@@ -786,23 +786,23 @@ workflows:
 
 Platform-specific Android configuration. These values are merged on top of shared config when `--platform android` is active or the platform is auto-detected as Android.
 
-| Key                  | Type   | Default            | Env Var                              | Description                                                                                            |
-| -------------------- | ------ | ------------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `build_system`       | string | `native`           | `SHIPIT_ANDROID__BUILD_SYSTEM`       | Build system: `native`, `flutter`, `react_native`, or `kmp`. See [Build systems](#build-systems).      |
-| `module`             | string | `app`              | —                                    | Gradle module to build/bundle                                                                          |
-| `build_variant`      | string | `release`          | —                                    | Gradle build variant (e.g. `release`, `debug`)                                                         |
-| `build_type`         | string | `aab`              | —                                    | `aab` (Android App Bundle) or `apk`                                                                    |
-| `scope`              | string | `module`           | —                                    | Default Gradle task scope: `module` qualifies tasks with the module; `root` runs from the Gradle root. |
-| `test_kind`          | string | `unit`             | —                                    | Default test kind: `unit` (JVM tests), `instrumented` (on-device), `e2e` (end-to-end).                 |
-| `package_name`       | string | —                  | `SHIPIT_ANDROID__PACKAGE_NAME`       | Android application ID (e.g. `com.example.app`)                                                        |
-| `keystore_path`      | string | —                  | —                                    | Path to the release keystore                                                                           |
-| `keystore_password`  | string | —                  | `ANDROID_KEYSTORE_PASSWORD`          | Keystore password                                                                                      |
-| `keystore_alias`     | string | —                  | `ANDROID_KEY_ALIAS`                  | Key alias in the keystore                                                                              |
-| `key_password`       | string | —                  | `ANDROID_KEY_PASSWORD`               | Key password                                                                                           |
-| `rollout_fraction`   | float  | —                  | —                                    | Staged rollout fraction (0.0–1.0), for `production` track                                              |
-| `gradle_properties`  | map    | `{}`               | —                                    | Extra `-P key=value` properties passed to Gradle                                                       |
-| `gradlew_path`       | string | —                  | `SHIPIT_ANDROID__GRADLEW_PATH`       | Explicit path to the `gradlew` script (auto-detected when omitted)                                     |
-| `gradle_project_dir` | string | Shipfile directory | `SHIPIT_ANDROID__GRADLE_PROJECT_DIR` | Directory containing the Gradle root project                                                           |
+| Key                  | Type   | Default            | Env Var                              | Description                                                                                              |
+| -------------------- | ------ | ------------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `build_system`       | string | `native`           | `SHIPIT_ANDROID__BUILD_SYSTEM`       | Build system: `native`, `flutter`, `react_native`, or `kmp`. See [Build systems](#build-systems).        |
+| `module`             | string | `app`              | —                                    | Gradle module to build/bundle                                                                            |
+| `build_variant`      | string | `release`          | —                                    | Gradle build variant (e.g. `release`, `debug`)                                                           |
+| `build_type`         | string | `aab`              | —                                    | `aab` (Android App Bundle) or `apk`                                                                      |
+| `scope`              | string | `module`           | —                                    | Default Gradle task scope: `module` qualifies tasks with the module; `root` runs from the Gradle root.   |
+| `test_kind`          | string | `unit`             | —                                    | Default test kind: `unit` (JVM tests), `instrumented` (on-device), `e2e` (end-to-end).                   |
+| `package_name`       | string | —                  | `SHIPIT_ANDROID__PACKAGE_NAME`       | Android application ID (e.g. `com.example.app`)                                                          |
+| `keystore_path`      | string | —                  | —                                    | Path to the release keystore                                                                             |
+| `keystore_password`  | string | —                  | `ANDROID_KEYSTORE_PASSWORD`          | Keystore password                                                                                        |
+| `keystore_alias`     | string | —                  | `ANDROID_KEY_ALIAS`                  | Key alias in the keystore                                                                                |
+| `key_password`       | string | —                  | `ANDROID_KEY_PASSWORD`               | Key password                                                                                             |
+| `rollout_fraction`   | float  | —                  | —                                    | Staged rollout fraction, greater than 0 and less than 1, for `production` track; omit for a full rollout |
+| `gradle_properties`  | map    | `{}`               | —                                    | Extra `-P key=value` properties passed to Gradle                                                         |
+| `gradlew_path`       | string | —                  | `SHIPIT_ANDROID__GRADLEW_PATH`       | Explicit path to the `gradlew` script (auto-detected when omitted)                                       |
+| `gradle_project_dir` | string | Shipfile directory | `SHIPIT_ANDROID__GRADLE_PROJECT_DIR` | Directory containing the Gradle root project                                                             |
 
 ### AndroidCLI (preview, opt-in)
 
