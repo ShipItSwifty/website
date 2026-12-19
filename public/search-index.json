@@ -872,6 +872,118 @@
     "content": "| Symptom | Likely cause | | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | | Type 'MyAction' does not conform to protocol 'Action' | Options or Result is missing Codable (only Sendable is not enough). | | No action named 'foo' is registered at runtime | The plugin wasn't registered into the same ActionRegistry the workflow runner uses. Register before calling Workflow.run(...). | | YAML logpath: ./build/timings.json produces nil in"
   },
   {
+    "id": "/docs/guides/release-troubleshooting",
+    "url": "/docs/guides/release-troubleshooting",
+    "title": "Release Troubleshooting",
+    "section": null,
+    "group": "Guides",
+    "content": "Run the preflight before a store release, and preview every release step with --dry-run: Dry-runs validate the same plan a real run would execute and need no store credentials. See the CLI reference for every command and flag."
+  },
+  {
+    "id": "/docs/guides/release-troubleshooting#app-store-metadata",
+    "url": "/docs/guides/release-troubleshooting#app-store-metadata",
+    "title": "Release Troubleshooting",
+    "section": "App Store metadata",
+    "group": "Guides",
+    "content": ""
+  },
+  {
+    "id": "/docs/guides/release-troubleshooting#--pull-and---push-together-are-rejected",
+    "url": "/docs/guides/release-troubleshooting#--pull-and---push-together-are-rejected",
+    "title": "Release Troubleshooting",
+    "section": "`--pull` and `--push` together are rejected",
+    "group": "Guides",
+    "content": "Cause: the two directions conflict. shipit metadata exits with code 2 before any App Store Connect call. Fix: pass one direction. Pull is the default; a write needs an explicit --push. Check the resolved direction with shipit metadata --push --dry-run --output json and read operation."
+  },
+  {
+    "id": "/docs/guides/release-troubleshooting#strict-validation-exits-with-code-50",
+    "url": "/docs/guides/release-troubleshooting#strict-validation-exits-with-code-50",
+    "title": "Release Troubleshooting",
+    "section": "Strict validation exits with code 50",
+    "group": "Guides",
+    "content": "Cause: shipit validate metadata (alias shipit precheck) found a violation, such as a field over its length limit, an unreadable file, or a missing locale directory. With --fail-on-warnings, warnings such as empty release notes also fail. Fix: read the JSON output, which lists violations first and then warnings, fix the named locale and file, and rerun. An unreadable field file is reported rather than skipped, so check its permissions and encoding."
+  },
+  {
+    "id": "/docs/guides/release-troubleshooting#an-empty-metadata-push-is-rejected",
+    "url": "/docs/guides/release-troubleshooting#an-empty-metadata-push-is-rejected",
+    "title": "Release Troubleshooting",
+    "section": "An empty metadata push is rejected",
+    "group": "Guides",
+    "content": "Cause: before any App Store Connect call, a push checks the directory. No locale directory, an unreadable field file, or no non-empty field in any locale exits with code 2 and names the locale and file. Fix: pull first to populate the directory, or write the fields you want to push. To submit a build without changing metadata, use shipit upload --submit-for-review."
+  },
+  {
+    "id": "/docs/guides/release-troubleshooting#google-play",
+    "url": "/docs/guides/release-troubleshooting#google-play",
+    "title": "Release Troubleshooting",
+    "section": "Google Play",
+    "group": "Guides",
+    "content": ""
+  },
+  {
+    "id": "/docs/guides/release-troubleshooting#the-rollout-is-rejected",
+    "url": "/docs/guides/release-troubleshooting#the-rollout-is-rejected",
+    "title": "Release Troubleshooting",
+    "section": "The rollout is rejected",
+    "group": "Guides",
+    "content": "Cause: rollout (or rolloutfraction in a workflow step) must be greater than 0 and less than 1. 0 and 1 are both rejected. --dry-run applies the same check. Fix: use a fraction such as 0.1, or omit it for a full rollout."
+  },
+  {
+    "id": "/docs/guides/release-troubleshooting#--aab-and---apk-are-rejected-together",
+    "url": "/docs/guides/release-troubleshooting#--aab-and---apk-are-rejected-together",
+    "title": "Release Troubleshooting",
+    "section": "`--aab` and `--apk` are rejected together",
+    "group": "Guides",
+    "content": "Cause: the two options are mutually exclusive, and so are aabpath and apkpath in a workflow step. Fix: pass one artifact per upload."
+  },
+  {
+    "id": "/docs/guides/release-troubleshooting#repeating-a-language-in---notes-is-a-usage-error",
+    "url": "/docs/guides/release-troubleshooting#repeating-a-language-in---notes-is-a-usage-error",
+    "title": "Release Troubleshooting",
+    "section": "Repeating a language in `--notes` is a usage error",
+    "group": "Guides",
+    "content": "Cause: each --notes entry is lang=text, and a language may appear once. Fix: combine the text for that language into a single entry."
+  },
+  {
+    "id": "/docs/guides/release-troubleshooting#the-wrong-or-no-android-artifact-is-uploaded-in-a-workflow",
+    "url": "/docs/guides/release-troubleshooting#the-wrong-or-no-android-artifact-is-uploaded-in-a-workflow",
+    "title": "Release Troubleshooting",
+    "section": "The wrong or no Android artifact is uploaded in a workflow",
+    "group": "Guides",
+    "content": "Cause: inside a workflow, play-store uploads the file an earlier archive or build step reported. An explicit aabpath or apkpath wins. Otherwise it takes the single AAB, else the single APK. Several candidates is an error that lists them. A producer step that failed or was skipped blocks the conventional fallback, so a stale file is never uploaded. Fix: set aabpath or apkpath when several candidates exist, and fix or unskip the producing step. Check what would be uploaded with shipit play-store --dry-run --output json, which reports the artifact path, kind, and source (explicit, workflowstep, o"
+  },
+  {
+    "id": "/docs/guides/release-troubleshooting#the-upload-runs-in-a-different-ci-job-than-the-build",
+    "url": "/docs/guides/release-troubleshooting#the-upload-runs-in-a-different-ci-job-than-the-build",
+    "title": "Release Troubleshooting",
+    "section": "The upload runs in a different CI job than the build",
+    "group": "Guides",
+    "content": "Cause: the upload job has no archive step to report an artifact. Fix: archive with an explicit output path in the build job, upload that file as a CI artifact, and pass the same path to play-store in the upload job:"
+  },
+  {
+    "id": "/docs/guides/release-troubleshooting#screenshots-and-test-evidence",
+    "url": "/docs/guides/release-troubleshooting#screenshots-and-test-evidence",
+    "title": "Release Troubleshooting",
+    "section": "Screenshots and test evidence",
+    "group": "Guides",
+    "content": ""
+  },
+  {
+    "id": "/docs/guides/release-troubleshooting#is---clear-safe-on-my-screenshots-directory",
+    "url": "/docs/guides/release-troubleshooting#is---clear-safe-on-my-screenshots-directory",
+    "title": "Release Troubleshooting",
+    "section": "Is `--clear` safe on my screenshots directory?",
+    "group": "Guides",
+    "content": "Cause: clearing is bounded to this run's capture directories. Fix: none needed. shipit snapshot --clear removes only png, jpg, and jpeg files directly inside this run's / / directories. An output directory that is the filesystem root, the home directory, the working directory, the project root, or an ancestor of those is rejected before any capture. See screenshots."
+  },
+  {
+    "id": "/docs/guides/release-troubleshooting#test-command-arguments-show-redacted",
+    "url": "/docs/guides/release-troubleshooting#test-command-arguments-show-redacted",
+    "title": "Release Troubleshooting",
+    "section": "Test command arguments show `[REDACTED]`",
+    "group": "Guides",
+    "content": "Cause: the command.json recorded for test runs always replaces secret values in the arguments with [REDACTED]. The command itself runs unchanged. Fix: none needed. Logs, screenshots, and result bundles are not redacted, so keep secrets out of test output. See Security & Credentials."
+  },
+  {
     "id": "/docs/guides/security-and-credentials",
     "url": "/docs/guides/security-and-credentials",
     "title": "Security & Credentials",
@@ -934,6 +1046,14 @@
     "section": "Troubleshooting `403 PERMISSION_DENIED`",
     "group": "Guides",
     "content": "Check app-level permissions — the service account needs permissions for your specific app under the App permissions tab; account-level permissions alone are not enough. Verify the API is enabled in the same Cloud project that owns the service account. Confirm the correct key — the clientemail in your JSON key must match the email invited in Play Console. Wait for propagation — permission changes can take a few minutes."
+  },
+  {
+    "id": "/docs/guides/security-and-credentials#recorded-test-commands",
+    "url": "/docs/guides/security-and-credentials#recorded-test-commands",
+    "title": "Security & Credentials",
+    "section": "Recorded test commands",
+    "group": "Guides",
+    "content": "The command.json that test runs record keeps each command's arguments with secret values replaced by [REDACTED]. Redaction is always on and there is no reduced-evidence mode. The command itself runs unchanged. Logs, device logs, screenshots, and result bundles are stored as produced, so keep secrets out of what your tests print or display."
   },
   {
     "id": "/docs/guides/security-and-credentials#verifying-your-setup",
@@ -1141,7 +1261,31 @@
     "title": "CLI Command Reference",
     "section": "Distribution",
     "group": "Reference",
-    "content": "| Command | What it does | | ------------------- | --------------------------------------------------------------------------------------- | | shipit upload | Upload an IPA and metadata to App Store Connect | | shipit testflight | Upload to TestFlight and manage beta testers | | shipit metadata | Pull/push App Store metadata from/to App Store Connect | | shipit play-store | Upload an Android release artifact to Google Play and assign it to a distribution track | The firebase-app-distribution workflow action uploads signed iOS IPAs and Android APKs or AABs to Firebase App Distribution and relea"
+    "content": "| Command | What it does | | ------------------- | --------------------------------------------------------------------------------------- | | shipit upload | Upload an IPA and metadata to App Store Connect | | shipit testflight | Upload to TestFlight and manage beta testers | | shipit metadata | Pull/push App Store metadata from/to App Store Connect | | shipit play-store | Upload an Android release artifact to Google Play and assign it to a distribution track |"
+  },
+  {
+    "id": "/docs/reference/cli-commands#shipit-metadata",
+    "url": "/docs/reference/cli-commands#shipit-metadata",
+    "title": "CLI Command Reference",
+    "section": "`shipit metadata`",
+    "group": "Reference",
+    "content": "shipit metadata pulls by default. A write needs an explicit --push. --pull together with --push is rejected with exit code 2, before any App Store Connect call. --dry-run reports the real direction (operation), the directory, and the submission and release settings the run would use. It needs no credentials. A push is rejected with exit code 2, before any App Store Connect call, when the directory has no locale directory, a field file is unreadable, or no locale has a non-empty field. The error names the locale and file. The push result reports the synced version id (appStoreVersionID) and whe"
+  },
+  {
+    "id": "/docs/reference/cli-commands#shipit-validate-metadata",
+    "url": "/docs/reference/cli-commands#shipit-validate-metadata",
+    "title": "CLI Command Reference",
+    "section": "`shipit validate metadata`",
+    "group": "Reference",
+    "content": "shipit validate metadata (alias shipit precheck) checks every store text field: name, subtitle, description, keywords, release notes, and promotional text. It also reports unreadable files and missing locale directories. A failed precheck exits with code 50. Empty release notes and name wording advisories are warnings. --fail-on-warnings makes warnings fail the check too, also with exit code 50. The JSON output lists violations, then warnings. shipit validate all includes a metadata entry in its JSON."
+  },
+  {
+    "id": "/docs/reference/cli-commands#shipit-play-store",
+    "url": "/docs/reference/cli-commands#shipit-play-store",
+    "title": "CLI Command Reference",
+    "section": "`shipit play-store`",
+    "group": "Reference",
+    "content": "shipit play-store uploads an AAB or APK to a Google Play track. --dry-run validates the same plan as a real run, without credentials. --rollout (or rolloutfraction in a workflow) must be greater than 0 and less than 1; omit it for a full rollout. Repeating a language in --notes is a usage error (exit code 2). --aab and --apk are mutually exclusive. Passing both is rejected. Inside a workflow, play-store uploads the file an earlier archive or build step reported. An explicit aabpath or apkpath always wins. Otherwise it takes the single AAB, else the single APK. Several candidates is an error th"
   },
   {
     "id": "/docs/reference/cli-commands#screenshots",
@@ -1157,7 +1301,7 @@
     "title": "CLI Command Reference",
     "section": "Workflows & automation",
     "group": "Reference",
-    "content": "| Command | What it does | | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | | shipit run | Execute a named workflow from Shipfile.yml — supports --dry-run and --ci | | shipit ci export | Export a named workflow as a runnable CI job that uploads its artifacts and evidence even when it fails | | shipit ci report | Summarize test reports in Markdown, emit GitHub annotations, and ch"
+    "content": "| Command | What it does | | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | | shipit run | Execute a named workflow from Shipfile.yml — supports --dry-run and --ci | | shipit ci export | Export a named workflow as a runnable CI job that uploads its artifacts and evidence even when it fails | | shipit ci repo"
   },
   {
     "id": "/docs/reference/cli-commands#exporting-a-workflow-as-a-ci-job",
@@ -1269,7 +1413,7 @@
     "title": "Configuration Reference",
     "section": "`screenshots`",
     "group": "Reference",
-    "content": "| Key | Type | Default | Description | | ------------------ | ------ | --------------- | ------------------------- | | devices | list | [] | Simulator device names | | locales | list | [en-US] | Locale identifiers | | scheme | string | — | Screenshot UI test scheme | | outputdirectory | string | ./screenshots | Output directory |"
+    "content": "| Key | Type | Default | Description | | ------------------ | ------ | --------------- | ------------------------- | | devices | list | [] | Simulator device names | | locales | list | [en-US] | Locale identifiers | | scheme | string | — | Screenshot UI test scheme | | outputdirectory | string | ./screenshots | Output directory | Clearing screenshots (shipit snapshot --clear) removes only the png, jpg, and jpeg files directly inside this run's / / directories. Other files, locales, and devices are kept. A symlinked capture directory, an invalid locale or device name, or an output directory tha"
   },
   {
     "id": "/docs/reference/configuration#metadata",
@@ -1494,6 +1638,14 @@
     "section": "`android`",
     "group": "Reference",
     "content": "Platform-specific Android configuration. These values are merged on top of shared config when --platform android is active or the platform is auto-detected as Android. | Key | Type | Default | Env Var | Description | | -------------------- | ------ | ------------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------------- | | buildsystem | string | native | SHIPITANDROIDBUILDSYSTEM | Build system: native, flutter, reactnative, or kmp. See Build systems. | | module | string | app | — | Gradle module to b"
+  },
+  {
+    "id": "/docs/reference/configuration#conventional-artifact-discovery",
+    "url": "/docs/reference/configuration#conventional-artifact-discovery",
+    "title": "Configuration Reference",
+    "section": "Conventional artifact discovery",
+    "group": "Reference",
+    "content": "When a workflow run has no earlier archive or build step to report an artifact, and no explicit aabpath or apkpath is set, play-store and validate bundle fall back to the conventional output path. For native and KMP projects it includes the build flavor and is anchored on gradleprojectdir: buildvariant and flavor come from the step option, then the workflow override, then android.buildvariant and android.gradleproperties.flavor. Flutter and React Native paths resolve against the working directory."
   },
   {
     "id": "/docs/reference/configuration#androidcli-preview-opt-in",

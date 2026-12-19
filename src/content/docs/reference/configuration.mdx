@@ -169,6 +169,8 @@ Top-level `archive` keys apply to iOS archives. Android archive options are set 
 | `scheme`           | string | —               | Screenshot UI test scheme |
 | `output_directory` | string | `./screenshots` | Output directory          |
 
+Clearing screenshots (`shipit snapshot --clear`) removes only the `png`, `jpg`, and `jpeg` files directly inside this run's `<output_directory>/<locale>/<device>` directories. Other files, locales, and devices are kept. A symlinked capture directory, an invalid locale or device name, or an output directory that is the filesystem root, the home directory, the working directory, the project root, or an ancestor of those is rejected before any capture.
+
 ## `metadata`
 
 | Key                 | Type   | Default      | Description                 |
@@ -803,6 +805,16 @@ Platform-specific Android configuration. These values are merged on top of share
 | `gradle_properties`  | map    | `{}`               | —                                    | Extra `-P key=value` properties passed to Gradle                                                         |
 | `gradlew_path`       | string | —                  | `SHIPIT_ANDROID__GRADLEW_PATH`       | Explicit path to the `gradlew` script (auto-detected when omitted)                                       |
 | `gradle_project_dir` | string | Shipfile directory | `SHIPIT_ANDROID__GRADLE_PROJECT_DIR` | Directory containing the Gradle root project                                                             |
+
+### Conventional artifact discovery
+
+When a workflow run has no earlier `archive` or `build` step to report an artifact, and no explicit `aab_path` or `apk_path` is set, `play-store` and `validate bundle` fall back to the conventional output path. For native and KMP projects it includes the build flavor and is anchored on `gradle_project_dir`:
+
+```text
+<gradle_project_dir>/<module>/build/outputs/bundle/<flavor><Variant>/<module>-<flavor>-<variant>.aab
+```
+
+`build_variant` and `flavor` come from the step option, then the workflow override, then `android.build_variant` and `android.gradle_properties.flavor`. Flutter and React Native paths resolve against the working directory.
 
 ### AndroidCLI (preview, opt-in)
 

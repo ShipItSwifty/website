@@ -1,0 +1,90 @@
+---
+title: "Release Troubleshooting"
+description: "Symptoms, causes, and fixes for common App Store and Google Play release failures."
+group: "Guides"
+order: 5
+---
+
+Run the preflight before a store release, and preview every release step with `--dry-run`:
+
+```bash
+shipit ai skills show store-release-preflight
+shipit run beta --dry-run --output json
+```
+
+Dry-runs validate the same plan a real run would execute and need no store credentials. See the [CLI reference](/docs/reference/cli-commands) for every command and flag.
+
+## App Store metadata
+
+### `--pull` and `--push` together are rejected
+
+**Cause:** the two directions conflict. `shipit metadata` exits with code 2 before any App Store Connect call.
+
+**Fix:** pass one direction. Pull is the default; a write needs an explicit `--push`. Check the resolved direction with `shipit metadata --push --dry-run --output json` and read `operation`.
+
+### Strict validation exits with code 50
+
+**Cause:** `shipit validate metadata` (alias `shipit precheck`) found a violation, such as a field over its length limit, an unreadable file, or a missing locale directory. With `--fail-on-warnings`, warnings such as empty release notes also fail.
+
+**Fix:** read the JSON output, which lists violations first and then warnings, fix the named locale and file, and rerun. An unreadable field file is reported rather than skipped, so check its permissions and encoding.
+
+```bash
+shipit validate metadata --output json
+```
+
+### An empty metadata push is rejected
+
+**Cause:** before any App Store Connect call, a push checks the directory. No locale directory, an unreadable field file, or no non-empty field in any locale exits with code 2 and names the locale and file.
+
+**Fix:** pull first to populate the directory, or write the fields you want to push. To submit a build without changing metadata, use `shipit upload --submit-for-review`.
+
+## Google Play
+
+### The rollout is rejected
+
+**Cause:** `rollout` (or `rollout_fraction` in a workflow step) must be greater than 0 and less than 1. `0` and `1` are both rejected. `--dry-run` applies the same check.
+
+**Fix:** use a fraction such as `0.1`, or omit it for a full rollout.
+
+### `--aab` and `--apk` are rejected together
+
+**Cause:** the two options are mutually exclusive, and so are `aab_path` and `apk_path` in a workflow step.
+
+**Fix:** pass one artifact per upload.
+
+### Repeating a language in `--notes` is a usage error
+
+**Cause:** each `--notes` entry is `lang=text`, and a language may appear once.
+
+**Fix:** combine the text for that language into a single entry.
+
+### The wrong or no Android artifact is uploaded in a workflow
+
+**Cause:** inside a workflow, `play-store` uploads the file an earlier `archive` or `build` step reported. An explicit `aab_path` or `apk_path` wins. Otherwise it takes the single AAB, else the single APK. Several candidates is an error that lists them. A producer step that failed or was skipped blocks the conventional fallback, so a stale file is never uploaded.
+
+**Fix:** set `aab_path` or `apk_path` when several candidates exist, and fix or unskip the producing step. Check what would be uploaded with `shipit play-store --dry-run --output json`, which reports the artifact path, kind, and source (`explicit`, `workflow_step`, or `conventional`).
+
+### The upload runs in a different CI job than the build
+
+**Cause:** the upload job has no `archive` step to report an artifact.
+
+**Fix:** archive with an explicit output path in the build job, upload that file as a CI artifact, and pass the same path to `play-store` in the upload job:
+
+```bash
+shipit archive --platform android --output-path ./artifacts/app-release.aab
+shipit play-store --platform android --aab ./artifacts/app-release.aab --track internal
+```
+
+## Screenshots and test evidence
+
+### Is `--clear` safe on my screenshots directory?
+
+**Cause:** clearing is bounded to this run's capture directories.
+
+**Fix:** none needed. `shipit snapshot --clear` removes only `png`, `jpg`, and `jpeg` files directly inside this run's `<output_directory>/<locale>/<device>` directories. An output directory that is the filesystem root, the home directory, the working directory, the project root, or an ancestor of those is rejected before any capture. See [`screenshots`](/docs/reference/configuration#screenshots).
+
+### Test command arguments show `[REDACTED]`
+
+**Cause:** the `command.json` recorded for test runs always replaces secret values in the arguments with `[REDACTED]`. The command itself runs unchanged.
+
+**Fix:** none needed. Logs, screenshots, and result bundles are not redacted, so keep secrets out of test output. See [Security & Credentials](/docs/guides/security-and-credentials#recorded-test-commands).
