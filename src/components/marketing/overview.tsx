@@ -63,7 +63,7 @@ workflows:
     desc: "Run doctor and env checks before committing to a full build. Catches missing credentials and config errors early.",
     termLines: [
       { t: "prompt", s: "shipit doctor" },
-      { t: "ok", s: "  ✓ Xcode 16.2 detected" },
+      { t: "ok", s: "  ✓ Xcode 26.4 detected" },
       { t: "ok", s: "  ✓ Shipfile.yml found" },
       { t: "ok", s: "  ✓ ASC key readable" },
       { t: "ok", s: "  ✓ provisioning profile valid" },

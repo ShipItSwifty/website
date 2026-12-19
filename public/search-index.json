@@ -149,7 +149,7 @@
     "title": "Installation",
     "section": "Prerequisites",
     "group": "Getting Started",
-    "content": "iOS workflows require macOS. Android workflows run on macOS or Linux — build, test, lint, archive, and Play Store flows all work anywhere Gradle does. macOS 15+, Xcode 16+ (iOS workflows) — ShipItSwifty calls xcodebuild under the hood for builds, archives, and exports. JDK 17+ (Android workflows) — ShipItSwifty drives your project's Gradle wrapper for Android builds, on macOS or Linux. Swift 6.3 or later (source builds) — use Xcode 26.4 or later on macOS, or the standalone Swift toolchain on Linux. Apple Developer account — required for code signing and provisioning profiles. App Store Connect"
+    "content": "ShipItSwifty requires macOS 26 or later on Mac. Android workflows also run on Linux. macOS 26+, Xcode 26+ (iOS workflows) — ShipItSwifty calls xcodebuild under the hood for builds, archives, and exports. JDK 17+ (Android workflows) — ShipItSwifty drives your project's Gradle wrapper for Android builds, on macOS or Linux. Swift 6.3 or later (source builds) — use Xcode 26.4 or later on macOS, or the standalone Swift toolchain on Linux. Apple Developer account — required for code signing and provisioning profiles. App Store Connect API key (optional) — only needed for commands that talk to Apple'"
   },
   {
     "id": "/docs/getting-started/installation#homebrew",
