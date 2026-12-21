@@ -171,6 +171,23 @@ Top-level `archive` keys apply to iOS archives. Android archive options are set 
 
 Clearing screenshots (`shipit snapshot --clear`) removes only the `png`, `jpg`, and `jpeg` files directly inside this run's `<output_directory>/<locale>/<device>` directories. Other files, locales, and devices are kept. A symlinked capture directory, an invalid locale or device name, or an output directory that is the filesystem root, the home directory, the working directory, the project root, or an ancestor of those is rejected before any capture.
 
+## `frame` action options
+
+`shipit frame` and the `frame` workflow step run fastlane's `frame_screenshots` over the screenshots directory. It needs `fastlane` and ImageMagick on `PATH`; a missing `fastlane` is reported as a missing tool. Each PNG under the directory (searched recursively) gets a framed copy written beside it as `<name>_framed.png`, overwriting an earlier framed file. Originals are left unchanged. See [fastlane's `frameit` documentation](https://docs.fastlane.tools/actions/frame_screenshots/) for titles, backgrounds and supported devices.
+
+| Option                  | Type   | Default                                          | Description                                                                                                                     |
+| ----------------------- | ------ | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `screenshots_directory` | string | `screenshots.output_directory` (`./screenshots`) | Directory of raw screenshots, searched recursively for PNG files. JPEG files are not considered.                                |
+| `output_directory`      | string | —                                                | Copy only the framed files here, keeping their `locale/device/` folders. Without it the framed files stay beside the originals. |
+
+The result reports `framedCount` and `framedFiles`, which list only the framed files this run wrote, and `outputDirectory`. The action fails, instead of reporting zero, when the screenshots directory is missing or empty, or when fastlane finishes without writing a framed file. `--dry-run` prints the planned command without running it.
+
+<Callout type="warning" title="Breaking change (pre-1.0)">
+  `frame` used to call frameit directly. It now goes through fastlane, the `force` option is
+  removed, the copy fallback used when frameit was missing is gone, JPEG inputs are no longer
+  considered, and `output_directory` is optional.
+</Callout>
+
 ## `metadata`
 
 | Key                 | Type   | Default      | Description                 |
@@ -367,6 +384,14 @@ Run `xcodebuild -showdestinations -scheme <Scheme>` (with `-workspace` or `-proj
 to list all valid destination strings for your scheme on the current machine. Alternatively, run
 `shipit ai session --goal local` which calls destination discovery automatically and includes the
 results in `nextQuestion` so an AI agent can ask which destinations to use.
+
+**How simulators are selected**
+
+- An auto-selected simulator (no `destinations` configured) is always passed as `platform=iOS Simulator,id=<udid>`, which names exactly one device. Generic, Mac and physical-device rows are never auto-selected.
+- A `destinations` entry that names a simulator without `id=` (for example `platform=iOS Simulator,name=iPhone 17,OS=27.3`) must resolve to exactly one simulator. If it matches several, the step fails with an `invalidConfiguration` error that lists the candidates; add `OS=`, `arch=` or `id=` to narrow it.
+- If `xcodebuild -showdestinations` fails and lists no destinations, the step exits with code 2 and reports the scheme, the exit status and the last lines of `xcodebuild`'s output. A missing `xcodebuild` is reported as a missing tool.
+
+See [Release Troubleshooting](/docs/guides/release-troubleshooting#screenshots-and-test-evidence) for fixes.
 
 Android examples:
 

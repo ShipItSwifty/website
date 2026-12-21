@@ -83,6 +83,18 @@ shipit play-store --platform android --aab ./artifacts/app-release.aab --track i
 
 **Fix:** none needed. `shipit snapshot --clear` removes only `png`, `jpg`, and `jpeg` files directly inside this run's `<output_directory>/<locale>/<device>` directories. An output directory that is the filesystem root, the home directory, the working directory, the project root, or an ancestor of those is rejected before any capture. See [`screenshots`](/docs/reference/configuration#screenshots).
 
+### `shipit frame` reports a missing tool, or fails with nothing framed
+
+**Cause:** `shipit frame` runs fastlane's `frame_screenshots`, so `fastlane` and ImageMagick must be on `PATH`. The step also fails when the screenshots directory is missing or has no PNGs, or when fastlane finishes without writing a `*_framed.png` file.
+
+**Fix:** install the missing tool using the hints in the error, check `screenshots_directory`, and use `shipit frame --dry-run` to see the command that would run. JPEG files are not framed. For what fastlane can frame, see [its `frameit` documentation](https://docs.fastlane.tools/actions/frame_screenshots/). Options are in [`frame` action options](/docs/reference/configuration#frame-action-options).
+
+### `shipit test` cannot pick a simulator
+
+**Cause:** one of three things. A `destinations` entry with a simulator name matched more than one simulator; the error lists the candidates. Or `xcodebuild -showdestinations` failed and listed nothing, which exits with code 2 and shows the scheme, the exit status and the last lines of `xcodebuild`'s output (a wrong scheme, project or workspace is the usual reason). Or `xcodebuild` is not installed, which is reported as a missing tool.
+
+**Fix:** narrow an ambiguous entry with `OS=`, `arch=` or `id=`, or copy `platform=iOS Simulator,id=<udid>` from `xcodebuild -showdestinations -scheme <Scheme>`. For a failed listing, fix the scheme or project shown in the error and rerun. See [How simulators are selected](/docs/reference/configuration#destination-string-format).
+
 ### Test command arguments show `[REDACTED]`
 
 **Cause:** the `command.json` recorded for test runs always replaces secret values in the arguments with `[REDACTED]`. The command itself runs unchanged.
