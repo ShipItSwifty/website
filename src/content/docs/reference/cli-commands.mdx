@@ -155,6 +155,16 @@ The `firebase-app-distribution` workflow action uploads signed iOS IPAs and Andr
 | `shipit snapshot` | Capture localized screenshots on simulators |
 | `shipit frame`    | Overlay device frames on screenshots        |
 
+`shipit frame` runs fastlane's `frame_screenshots` over the screenshots directory, so `fastlane` and ImageMagick must be on `PATH`. A missing `fastlane` is reported as a missing tool with install hints. Every PNG under the directory gets a framed copy written beside the original as `<name>_framed.png`; originals are never changed.
+
+| Flag                      | What it does                                                                                                                      |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `--screenshots-directory` | Directory of raw screenshots, searched recursively for PNG files (default: `screenshots.output_directory`, `./screenshots`)       |
+| `--output-directory`      | Copy only the framed files into this directory, keeping their `locale/device/` folders (default: leave them beside the originals) |
+| `--dry-run`               | Print the planned fastlane command instead of running it                                                                          |
+
+The step fails when the screenshots directory is missing or has no PNGs, or when fastlane finishes without writing a framed file. For titles, backgrounds and which devices can be framed, see [fastlane's `frameit` documentation](https://docs.fastlane.tools/actions/frame_screenshots/). Option and result details are in [`frame` action options](/docs/reference/configuration#frame-action-options).
+
 ## Workflows & automation
 
 | Command                  | What it does                                                                                                                                                                                                                                                                                                         |
