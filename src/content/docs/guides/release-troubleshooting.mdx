@@ -38,6 +38,12 @@ shipit validate metadata --output json
 
 **Fix:** pull first to populate the directory, or write the fields you want to push. To submit a build without changing metadata, use `shipit upload --submit-for-review`.
 
+### Review submission stops at an existing draft
+
+**Cause:** the app already has a draft review submission in App Store Connect that holds something other than this version, such as an in-app event. Submitting it would send those items too, so nothing is changed.
+
+**Fix:** submit or remove the draft in App Store Connect, then run the submission again. A draft left by an earlier attempt for the same version is finished rather than duplicated.
+
 ## Google Play
 
 ### The rollout is rejected
@@ -74,6 +80,12 @@ shipit validate metadata --output json
 shipit archive --platform android --output-path ./artifacts/app-release.aab
 shipit play-store --platform android --aab ./artifacts/app-release.aab --track internal
 ```
+
+### The upload says the commit outcome is unknown
+
+**Cause:** the release was sent to Google Play, but no clear answer came back (a lost response, a timeout or a server error). It may or may not have been applied. The command exits with code 30 and names the version code, package, track and edit.
+
+**Fix:** do not upload again yet. Check the track in Play Console. If the version code is there, the release went through. If it is not, upload again.
 
 ## Screenshots and test evidence
 
