@@ -136,6 +136,7 @@ See [Security & Credentials](/docs/guides/security-and-credentials) for how the 
 
 - `--dry-run` validates the same plan as a real run, without credentials. `--rollout` (or `rollout_fraction` in a workflow) must be greater than 0 and less than 1; omit it for a full rollout. Repeating a language in `--notes` is a usage error (exit code 2).
 - `--aab` and `--apk` are mutually exclusive. Passing both is rejected.
+- A track with a draft, staged or halted release stops the upload before the artifact is sent. `--replace-unfinished-release` uploads anyway.
 - Inside a workflow, `play-store` uploads the file an earlier `archive` or `build` step reported. An explicit `aab_path` or `apk_path` always wins. Otherwise it takes the single AAB, else the single APK. Several candidates is an error that asks for an explicit path. A producer step that failed or was skipped blocks the conventional fallback, so a stale file is never uploaded.
 - The plan and result report the artifact path, its kind, and its source: `explicit`, `workflow_step`, or `conventional`.
 

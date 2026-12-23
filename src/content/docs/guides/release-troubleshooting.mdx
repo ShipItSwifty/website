@@ -81,6 +81,12 @@ shipit archive --platform android --output-path ./artifacts/app-release.aab
 shipit play-store --platform android --aab ./artifacts/app-release.aab --track internal
 ```
 
+### The upload stops at a release that is not completed
+
+**Cause:** the track has a draft, staged or halted release. A new release is sent in its place, so `play-store` stops before uploading the artifact and names the version codes.
+
+**Fix:** finish or delete that release in Play Console, then upload again. To replace it on purpose, pass `--replace-unfinished-release`, or set `replace_unfinished_release: true` on the workflow step.
+
 ### The upload says the commit outcome is unknown
 
 **Cause:** the release was sent to Google Play, but no clear answer came back (a lost response, a timeout or a server error). It may or may not have been applied. The command exits with code 30 and names the version code, package, track and edit.
