@@ -180,7 +180,19 @@ The step fails when the screenshots directory is missing or has no PNGs, or when
 | `shipit ai instructions` | Print ShipItSwifty's own operating guidance for agents — no project inspection required                                                                                                                                                                                                                              |
 | `shipit ai skills`       | Curated, built-in agent playbooks (`list` / `show <id>`) for common jobs — React Native/Expo setup, Firebase distribution, fastlane migration, KMP, custom actions, test workflows, test-failure triage, and store release preflight (`store-release-preflight`). Fixed catalog of eight playbooks, no installation. |
 
-`shipit run <workflow> --dry-run` previews exactly which actions would execute, in what order, with what options. `--ci` disables TTY prompts and enables structured logging — see [CI Setup](/docs/guides/ci-setup).
+### Planning a workflow with an agent
+
+Run `shipit ai session --goal beta --compact` to get the version 3 session without the long prompt and suggested YAML. For an existing app Shipfile, check `readiness` and `nextAction`. An invalid file or absent goal workflow blocks execution. A ready session recommends a preview. Readiness does not verify remote permissions.
+
+Use `shipit schema --action archive --output json` for a single action. Omit `--workflow` when selecting an action.
+
+`shipit run beta --dry-run --output json` checks workflow semantics and lists top-level steps in order. It replaces supplied options with `[REDACTED]`. Conditions may depend on earlier results, so the preview cannot predict every skip. Review signing, upload and publication steps before running without `--dry-run`.
+
+In iOS workflows, `export` and Flutter `archive` require exactly one new or updated IPA. Automatic upload selection requires a single IPA from the current workflow. Supply an explicit IPA to upload an existing build.
+
+Create the remote certificate repository before `shipit sign init`. Clone, commit and push failures stop initialization. Newly generated Android keystores use the store password for the key.
+
+`--ci` disables TTY prompts and enables structured logging — see [CI Setup](/docs/guides/ci-setup).
 
 ### Exporting a workflow as a CI job
 
