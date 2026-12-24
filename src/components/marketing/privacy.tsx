@@ -12,7 +12,7 @@ const points = [
   {
     Icon: Lock,
     title: "No LLM in the pipeline",
-    desc: "The tool itself makes zero AI or LLM calls. shipit ai-session generates a context snapshot for your agent to use — ShipItSwifty never calls any model on your behalf.",
+    desc: "The tool itself makes zero AI or LLM calls. shipit ai session generates a context snapshot for your agent to use — ShipItSwifty never calls any model on your behalf.",
   },
   {
     Icon: EyeOff,
@@ -120,7 +120,7 @@ export function Privacy() {
                 background: "var(--brand-muted)",
               }}
             >
-              shipit ai-session
+              shipit ai session
             </code>{" "}
             generates a machine-readable JSON snapshot of your project and shipit documentation. You
             paste that into your own AI agent — ShipItSwifty itself never calls any LLM or sends
